@@ -4,7 +4,7 @@ A full-stack blog application with Retrieval-Augmented Generation (RAG) powered 
 
 ## Demo
 
-Watch the walkthrough on Streamable: **[Watch Demo Video](https://streamable.com/rzikf7)**
+[![Watch Demo Video](https://img.shields.io/badge/%E2%96%B6%20Watch%20Demo%20Video-Streamable-0F90FA?style=for-the-badge)](https://streamable.com/rzikf7)
 
 ## Features
 
@@ -13,6 +13,28 @@ Watch the walkthrough on Streamable: **[Watch Demo Video](https://streamable.com
 - **Background RAG Ingestion** — Creating or updating posts enqueues an async BullMQ job (backed by Redis) that chunks post content, generates Cohere embeddings (`embed-english-v3.0`), and upserts vectors into Pinecone.
 - **Semantic Search & Q&A** — Ask questions against indexed blog posts using Pinecone similarity search and Cohere (`command-r-plus-08-2024`).
 - **Streaming AI Chat** — Real-time token-by-token RAG chat responses streamed to the React UI.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["React Web Client<br/>(ui-blog-app-react-main)"]
+    API["Express + TS API<br/>(blog-app-express-main)"]
+    DB[("PostgreSQL<br/>(Neon)")]
+    Queue[("Redis<br/>(BullMQ Queue)")]
+    Worker["BullMQ RAG Worker"]
+    Cohere["Cohere AI<br/>(Embed v3 / Command R+)"]
+    Pinecone[("Pinecone<br/>(Vector DB)")]
+
+    Client <-- "REST (/auth, /posts, /ai/ask)<br/>& SSE (/ai/ask-stream)" --> API
+    API <--> DB
+    API -- "Enqueue Ingest Job" --> Queue
+    Queue -- "Process Job" --> Worker
+    Worker -- "Chunk & Embed Post" --> Cohere
+    Worker -- "Upsert Vectors" --> Pinecone
+    API -- "Embed Query & Generate/Stream" --> Cohere
+    API <-- "Top-K Vector Search" --> Pinecone
+```
 
 ## Tech Stack
 
@@ -121,3 +143,7 @@ The frontend runs on `http://localhost:5173` and connects to the API at `http://
 - `npm run preview` — Preview production build
 - `npm run lint` — Run ESLint
 - `npm run typecheck` — Run `tsc --noEmit`
+
+## License
+
+Copyright (c) 2026 Ahmad Hayat. All rights reserved. See [LICENSE](./LICENSE) for details.
