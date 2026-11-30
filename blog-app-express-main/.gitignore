@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+jspm_packages/
+.pnp
+.pnp.js
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime / Process Managers
+pids/
+*.pid
+*.seed
+*.pid.lock
+.pm2/
+
+# Build & Output (TypeScript / Transpiled JS)
+dist/
+build/
+out/
+.next/
+
+# Coverage & Testing
+coverage/
+.nyc_output/
+*.lcov
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# OS Generated
+.DS_Store
+Thumbs.db
+
+# Storage / Uploads (adjust if your app handles user uploads locally)
+uploads/
+tmp/
+temp/
+.env
